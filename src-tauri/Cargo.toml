@@ -1,0 +1,55 @@
+[package]
+name = "easyfolder"
+version = "0.1.0"
+description = "EasyFolder — phone-style simple folders for the Windows 11 desktop"
+authors = ["EasyFolder"]
+edition = "2021"
+rust-version = "1.80"
+
+[lib]
+name = "easyfolder_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = { version = "0.4", features = ["std"] }
+tokio = { version = "1", features = ["sync", "rt-multi-thread", "macros"] }
+time = "0.3"
+base64 = "0.22"
+windows-core = "0.62"
+uuid = { version = "1", features = ["v4"] }
+sha1 = "0.10"
+image = { version = "0.25", default-features = false, features = ["png"] }
+windows = { version = "0.62", features = [
+  "Win32_Foundation",
+  "Win32_Security",
+  "Win32_System_Threading",
+  "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Memory",
+  "Win32_System_Ole",
+  "Win32_System_Registry",
+  "Win32_System_SystemServices",
+  "Win32_System_Variant",
+  "Win32_System_Diagnostics_Debug",
+  "Win32_System_IO",
+  "Win32_Storage_FileSystem",
+  "Win32_Graphics_Gdi",
+  "Win32_Graphics_GdiPlus",
+  "Win32_UI_WindowsAndMessaging",
+  "Win32_UI_Shell",
+  "Win32_UI_Shell_Common",
+  "Win32_UI_Controls",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Accessibility",
+  "Win32_UI_Input_KeyboardAndMouse",
+] }
+
+[dev-dependencies]
+tempfile = "3"

@@ -1,0 +1,13 @@
+node_modules/
+dist/
+src-tauri/target/
+src-tauri/gen/
+.pnpm-store/
+release-app/
+*.log
+*.tmp
+.DS_Store
+.idea/
+.vscode/
+.env
+.env.*

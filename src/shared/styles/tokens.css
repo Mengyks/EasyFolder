@@ -1,0 +1,167 @@
+/* Design tokens — baseline from docs/06-popup-window.md §3.1.
+   Theme variants are selected by `data-theme` on <html> (see src/shared/appearance.ts). */
+
+:root,
+html[data-theme="light"] {
+  color-scheme: light;
+
+  --ef-bg: #f7f7f9;
+  --ef-panel: #ffffff;
+  --ef-window-bg: #f7f7f9;
+  --ef-surface-hover: rgba(0, 0, 0, 0.06);
+  --ef-surface-selected: rgba(0, 120, 212, 0.14);
+  --ef-text: #1c1c1e;
+  --ef-text-secondary: #6b6b70;
+  --ef-border: rgba(0, 0, 0, 0.08);
+  --ef-border-strong: rgba(0, 0, 0, 0.16);
+  --ef-accent: #0a84ff;
+  --ef-danger: #c42b1c;
+  --ef-window-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  --ef-panel-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  --ef-text-shadow: none;
+  --ef-backdrop-filter: none;
+  --ef-input-bg: rgba(0, 0, 0, 0.04);
+  --ef-track-bg: rgba(0, 0, 0, 0.14);
+  --ef-thumb-bg: #ffffff;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ef-bg: #202024;
+  --ef-panel: #2a2a30;
+  --ef-window-bg: #202024;
+  --ef-surface-hover: rgba(255, 255, 255, 0.08);
+  --ef-surface-selected: rgba(10, 132, 255, 0.28);
+  --ef-text: #f5f5f7;
+  --ef-text-secondary: #a1a1aa;
+  --ef-border: rgba(255, 255, 255, 0.1);
+  --ef-border-strong: rgba(255, 255, 255, 0.2);
+  --ef-accent: #4da3ff;
+  --ef-danger: #ff6b6b;
+  --ef-window-shadow: 0 16px 44px rgba(0, 0, 0, 0.5);
+  --ef-panel-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --ef-text-shadow: none;
+  --ef-backdrop-filter: none;
+  --ef-input-bg: rgba(255, 255, 255, 0.06);
+  --ef-track-bg: rgba(255, 255, 255, 0.18);
+  --ef-thumb-bg: #ffffff;
+}
+
+/* 景深：半透明深蓝玻璃质感 + 柔和光斑渐变 */
+html[data-theme="depth"] {
+  color-scheme: dark;
+
+  --ef-bg: rgba(20, 30, 48, 0.82);
+  --ef-panel: rgba(25, 38, 62, 0.92);
+  --ef-window-bg: radial-gradient(120% 90% at 12% 0%, rgba(84, 152, 255, 0.32), transparent 58%),
+    radial-gradient(95% 85% at 100% 100%, rgba(130, 92, 255, 0.24), transparent 55%),
+    linear-gradient(155deg, rgba(31, 47, 76, 0.88), rgba(12, 19, 32, 0.84));
+  --ef-surface-hover: rgba(190, 220, 255, 0.12);
+  --ef-surface-selected: rgba(104, 176, 255, 0.3);
+  --ef-text: #f2f7ff;
+  --ef-text-secondary: #b7c6dd;
+  --ef-border: rgba(160, 200, 255, 0.22);
+  --ef-border-strong: rgba(170, 210, 255, 0.38);
+  --ef-accent: #6fb8ff;
+  --ef-danger: #ff7b7b;
+  --ef-window-shadow: 0 20px 54px rgba(0, 0, 0, 0.55);
+  --ef-panel-shadow: 0 14px 34px rgba(0, 0, 0, 0.48);
+  --ef-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.28);
+  --ef-backdrop-filter: blur(24px) saturate(140%);
+  --ef-input-bg: rgba(190, 220, 255, 0.08);
+  --ef-track-bg: rgba(190, 220, 255, 0.2);
+  --ef-thumb-bg: #ffffff;
+}
+
+/* 透明：更通透、与桌面融合，保留足够对比度的描边与文字阴影 */
+html[data-theme="transparent"] {
+  color-scheme: dark;
+
+  --ef-bg: rgba(18, 21, 30, 0.58);
+  --ef-panel: rgba(24, 28, 40, 0.9);
+  --ef-window-bg: rgba(18, 21, 30, 0.55);
+  --ef-surface-hover: rgba(255, 255, 255, 0.14);
+  --ef-surface-selected: rgba(120, 190, 255, 0.32);
+  --ef-text: #ffffff;
+  --ef-text-secondary: rgba(255, 255, 255, 0.74);
+  --ef-border: rgba(255, 255, 255, 0.28);
+  --ef-border-strong: rgba(255, 255, 255, 0.44);
+  --ef-accent: #7cc4ff;
+  --ef-danger: #ff8a8a;
+  --ef-window-shadow: 0 16px 42px rgba(0, 0, 0, 0.4);
+  --ef-panel-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  --ef-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --ef-backdrop-filter: blur(18px) saturate(130%);
+  --ef-input-bg: rgba(255, 255, 255, 0.14);
+  --ef-track-bg: rgba(255, 255, 255, 0.26);
+  --ef-thumb-bg: #ffffff;
+}
+
+:root {
+  /* Shape & spacing baseline */
+  --ef-radius-window: 12px;
+  --ef-radius-toast: 10px;
+  --ef-radius-item: 8px;
+
+  --ef-titlebar-height: 40px;
+  --ef-popup-default-width: 400px;
+  --ef-popup-default-height: 340px;
+  --ef-popup-min-width: 320px;
+  --ef-popup-min-height: 260px;
+  --ef-tile-width: 96px;
+  --ef-tile-height: 116px;
+  --ef-tile-snap: 8px;
+  --ef-grid-cell-width: 84px;
+  --ef-grid-cell-height: 92px;
+  --ef-grid-icon: 48px;
+  --ef-space-1: 4px;
+  --ef-space-2: 8px;
+  --ef-space-3: 12px;
+  --ef-space-4: 16px;
+
+  --ef-font-family: "Segoe UI Variable", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  --ef-font-mono: "Cascadia Mono", Consolas, monospace;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  background: transparent;
+  font-family: var(--ef-font-family);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ef-text);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+}
+
+.ef-window-surface {
+  box-sizing: border-box;
+  height: 100%;
+  background: var(--ef-window-bg);
+  color: var(--ef-text);
+  border-radius: var(--ef-radius-window);
+  border: 1px solid var(--ef-border);
+  box-shadow: var(--ef-window-shadow);
+  overflow: hidden;
+  text-shadow: var(--ef-text-shadow, none);
+  backdrop-filter: var(--ef-backdrop-filter, none);
+  -webkit-backdrop-filter: var(--ef-backdrop-filter, none);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+code,
+pre {
+  font-family: var(--ef-font-mono);
+}
